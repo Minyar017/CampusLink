@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Forum - CampusLink{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>Forum</h1>
+            <p class="text-muted">Posez vos questions et échangez avec les autres étudiants.</p>
+        </div>
+        {% if app.user %}
+            <a href="{{ path('app_question_new') }}" class="btn btn-primary">+ Poser une question</a>
+        {% endif %}
+    </div>
+
+    {% for question in questions %}
+        <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+                <h4><a class="text-decoration-none" href="{{ path('app_question_show', {'id': question.id}) }}">{{ question.titre }}</a></h4>
+                <p>{{ question.contenu|slice(0, 220) }}{% if question.contenu|length > 220 %}...{% endif %}</p>
+                <small class="text-muted">
+                    {% if question.user %}
+                        Par <a href="{{ path('app_profile_show', {'id': question.user.id}) }}">{{ question.user.prenom }} {{ question.user.nom }}</a>
+                    {% else %}
+                        Auteur non disponible
+                    {% endif %}
+                    · {{ question.datePublication|date('d/m/Y H:i') }}
+                    · {{ question.reponses|length }} réponse(s)
+                    · {{ question.commentaires|length }} commentaire(s)
+                </small>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-info">Aucune question pour le moment.</div>
+    {% endfor %}
+</div>
+{% endblock %}

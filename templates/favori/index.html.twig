@@ -1,0 +1,126 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes favoris - CampusLink{% endblock %}
+
+{% block body %}
+
+<div class="container mt-5 mb-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>❤️ Mes favoris</h1>
+            <p class="text-muted">
+                Retrouvez toutes les ressources que vous avez enregistrées.
+            </p>
+        </div>
+
+        <a href="{{ path('app_home') }}" class="btn btn-outline-primary">
+            Retour à l'accueil
+        </a>
+    </div>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    {% for message in app.flashes('warning') %}
+        <div class="alert alert-warning">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    {% if favoris is not empty %}
+
+        <div class="row">
+
+            {% for favori in favoris %}
+
+                <div class="col-md-6 col-lg-4 mb-4">
+
+                    <div class="card h-100 shadow-sm border-0">
+
+                        <div class="card-body">
+
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+
+                                <span class="badge bg-primary">
+                                    {{ favori.ressource.type }}
+                                </span>
+
+                                <span class="text-danger">
+                                    ❤️ Favori
+                                </span>
+
+                            </div>
+
+                            <h5 class="card-title">
+                                {{ favori.ressource.titre }}
+                            </h5>
+
+                            <p class="card-text text-muted">
+                                {{ favori.ressource.description }}
+                            </p>
+
+                            <hr>
+
+                            <p class="small text-muted">
+                                <strong>Date d'ajout :</strong>
+                                {{ favori.dateAjout|date('d/m/Y à H:i') }}
+                            </p>
+
+                            {% if favori.ressource.fichier %}
+                                <a href="{{ asset('uploads/ressources/' ~ favori.ressource.fichier) }}"
+                                   target="_blank"
+                                   class="btn btn-outline-primary btn-sm mb-2">
+                                    Consulter la ressource
+                                </a>
+                            {% endif %}
+
+                            <form method="post"
+                                  action="{{ path('app_favori_delete', {'id': favori.id}) }}"
+                                  onsubmit="return confirm('Voulez-vous vraiment supprimer ce favori ?');">
+
+                                <input type="hidden"
+                                       name="_token"
+                                       value="{{ csrf_token('delete_favori_' ~ favori.id) }}">
+
+                                <button type="submit" class="btn btn-danger btn-sm w-100">
+                                    Retirer des favoris
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="text-center p-5 bg-light rounded">
+
+            <h3>❤️ Aucun favori pour le moment</h3>
+
+            <p class="text-muted mt-3">
+                Vous n'avez pas encore ajouté de ressources à vos favoris.
+            </p>
+
+            <a href="{{ path('app_home') }}" class="btn btn-primary mt-2">
+                Explorer les ressources
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

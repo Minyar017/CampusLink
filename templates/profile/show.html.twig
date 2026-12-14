@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Profil - {{ user.prenom }} {{ user.nom }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="card shadow-sm">
+        <div class="card-body text-center">
+            {% if user.photo %}
+                <img src="{{ asset('uploads/profiles/' ~ user.photo) }}"
+                     alt="Photo de {{ user.prenom }}"
+                     class="rounded-circle mb-3"
+                     style="width:140px;height:140px;object-fit:cover;">
+            {% else %}
+                <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3"
+                     style="width:140px;height:140px;font-size:48px;">
+                    {{ user.prenom|first|upper }}{{ user.nom|first|upper }}
+                </div>
+            {% endif %}
+
+            <h1>{{ user.prenom }} {{ user.nom }}</h1>
+            <p class="text-muted mb-1">{{ user.email }}</p>
+            <p class="text-muted">
+                Membre depuis {{ user.dateInscription|date('d/m/Y') }}
+            </p>
+
+            {% if isOwner %}
+                <a href="{{ path('app_profile_edit') }}" class="btn btn-primary">
+                    Modifier mon profil
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

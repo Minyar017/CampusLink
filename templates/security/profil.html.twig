@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon profil - CampusLink{% endblock %}
+
+{% block body %}
+
+<div class="container mt-5">
+
+    <h1>Mon profil</h1>
+
+    <div class="card p-4 mt-4">
+
+        <h3>Informations personnelles</h3>
+
+        <p>
+            <strong>Nom :</strong>
+            {{ app.user.nom }}
+        </p>
+
+        <p>
+            <strong>Prénom :</strong>
+            {{ app.user.prenom }}
+        </p>
+
+        <p>
+            <strong>Email :</strong>
+            {{ app.user.email }}
+        </p>
+
+        <p>
+            <strong>Date d'inscription :</strong>
+            {{ app.user.dateInscription|date('d/m/Y') }}
+        </p>
+
+        <a href="{{ path('app_logout') }}" class="btn btn-danger">
+            Déconnexion
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

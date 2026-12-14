@@ -1,0 +1,211 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - CampusLink{% endblock %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+    <div class="p-5 mb-4 bg-light rounded-3">
+        <div class="container-fluid py-3">
+
+            <h1 class="display-5 fw-bold">
+                Bienvenue sur CampusLink
+            </h1>
+
+            <p class="col-md-8 fs-5">
+                La plateforme collaborative des étudiants.
+                Partagez vos connaissances, découvrez les ressources,
+                consultez les annonces et participez aux événements universitaires.
+            </p>
+
+            {% if app.user %}
+
+                <p>
+                    Bienvenue {{ app.user.prenom }} {{ app.user.nom }} !
+                </p>
+
+                <a href="{{ path('app_profile') }}" class="btn btn-primary">
+                    <i class="bi bi-person"></i> Mon profil
+                </a>
+
+                <a href="{{ path('app_logout') }}" class="btn btn-danger">
+                    Déconnexion
+                </a>
+
+                <a href="{{ path('app_favori_index') }}" class="btn btn-outline-danger">
+                    ❤️ Mes favoris
+                </a>
+
+            {% else %}
+
+                <a href="{{ path('app_register') }}" class="btn btn-primary">
+                    S'inscrire
+                </a>
+
+                <a href="{{ path('app_login') }}" class="btn btn-outline-primary">
+                    Se connecter
+                </a>
+
+            {% endif %}
+
+            <a href="{{ path('app_ressource_index') }}" class="btn btn-success">
+                Explorer les ressources
+            </a>
+
+        </div>
+    </div>
+
+    <h2 class="mb-3">Dernières ressources</h2>
+
+    <div class="row">
+
+        {% for ressource in ressources %}
+
+            <div class="col-md-4 mb-3">
+
+                <div class="card h-100 shadow-sm">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            {{ ressource.titre }}
+                        </h5>
+
+                        <p class="card-text">
+                            {{ ressource.description }}
+                        </p>
+
+                        <span class="badge bg-primary">
+                            {{ ressource.type }}
+                        </span>
+
+                        <div class="mt-3 d-flex flex-wrap gap-2">
+
+                            <a href="{{ path('app_ressource_show', {'id': ressource.id}) }}"
+                               class="btn btn-outline-primary">
+                                Consulter
+                            </a>
+
+                            {% if app.user %}
+
+                                <form method="post"
+                                      action="{{ path('app_favori_add', {'id': ressource.id}) }}">
+
+                                    <input type="hidden"
+                                           name="_token"
+                                           value="{{ csrf_token('add_favori_' ~ ressource.id) }}">
+
+                                    <button type="submit" class="btn btn-outline-danger">
+                                        ❤️ Ajouter aux favoris
+                                    </button>
+
+                                </form>
+
+                            {% else %}
+
+                                <a href="{{ path('app_login') }}"
+                                   class="btn btn-outline-danger">
+                                    ❤️ Ajouter aux favoris
+                                </a>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <p>Aucune ressource disponible.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <hr class="my-4">
+
+    <h2 class="mb-3">Dernières annonces</h2>
+
+    <div class="row">
+
+        {% for annonce in annonces %}
+
+            <div class="col-md-6 mb-3">
+
+                <div class="card h-100 shadow-sm">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            {{ annonce.titre }}
+                        </h5>
+
+                        <p class="card-text">
+                            {{ annonce.contenu }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <p>Aucune annonce disponible.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <hr class="my-4">
+
+    <h2 class="mb-3">Événements</h2>
+
+    <div class="row">
+
+        {% for evenement in evenements %}
+
+            <div class="col-md-6 mb-3">
+
+                <div class="card h-100 shadow-sm">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            {{ evenement.titre }}
+                        </h5>
+
+                        <p>
+                            <strong>Lieu :</strong>
+                            {{ evenement.lieu }}
+                        </p>
+
+                        <p>
+                            <strong>Date :</strong>
+                            {{ evenement.dateEvenement|date('d/m/Y H:i') }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <p>Aucun événement disponible.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

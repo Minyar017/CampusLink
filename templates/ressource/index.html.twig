@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+{% block title %}Ressources - CampusLink{% endblock %}
+{% block body %}
+<div class="container py-4">
+<div class="d-flex justify-content-between align-items-center mb-4"><h1>Ressources pédagogiques</h1>{% if app.user %}<a class="btn btn-primary" href="{{ path('app_ressource_new') }}">+ Ajouter une ressource</a>{% endif %}</div>
+{% for ressource in ressources %}
+<div class="card mb-3 shadow-sm"><div class="card-body">
+<h4><a href="{{ path('app_ressource_show', {'id': ressource.id}) }}" class="text-decoration-none">{{ ressource.titre }}</a></h4>
+<p>{{ ressource.description }}</p>
+<span class="badge bg-primary">{{ ressource.type }}</span>
+<small class="text-muted ms-2">{% if ressource.user %}Par <a href="{{ path('app_profile_show', {'id': ressource.user.id}) }}">{{ ressource.user.prenom }} {{ ressource.user.nom }}</a>{% else %}Auteur non disponible{% endif %} · {{ ressource.dateAjout|date('d/m/Y H:i') }}</small>
+{% if app.user and ressource.user and app.user.id == ressource.user.id %}<div class="mt-2"><a class="btn btn-sm btn-warning" href="{{ path('app_ressource_edit', {'id': ressource.id}) }}">Modifier</a></div>{% endif %}
+</div></div>
+{% else %}<div class="alert alert-info">Aucune ressource.</div>{% endfor %}
+</div>
+{% endblock %}

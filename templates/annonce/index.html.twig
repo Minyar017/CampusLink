@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+{% block title %}Annonces - CampusLink{% endblock %}
+{% block body %}
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4"><h1>Annonces</h1>{% if app.user %}<a class="btn btn-primary" href="{{ path('app_annonce_new') }}">+ Ajouter une annonce</a>{% endif %}</div>
+        {% for annonce in annonces %}
+            <div class="card mb-3 shadow-sm"><div class="card-body">
+                    <h4><a href="{{ path('app_annonce_show', {'id': annonce.id}) }}" class="text-decoration-none">{{ annonce.titre }}</a></h4>
+                    <p>{{ annonce.contenu }}</p>
+                    <small class="text-muted">{% if annonce.user %}Par <a href="{{ path('app_profile_show', {'id': annonce.user.id}) }}">{{ annonce.user.prenom }} {{ annonce.user.nom }}</a>{% else %}Auteur non disponible{% endif %} · {{ annonce.datePublication|date('d/m/Y H:i') }}</small>
+                    {% if app.user and annonce.user and app.user.id == annonce.user.id %}<div class="mt-2"><a class="btn btn-sm btn-warning" href="{{ path('app_annonce_edit', {'id': annonce.id}) }}">Modifier</a></div>{% endif %}
+                </div></div>
+        {% else %}<div class="alert alert-info">Aucune annonce.</div>{% endfor %}
+    </div>
+{% endblock %}

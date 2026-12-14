@@ -1,0 +1,102 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription - CampusLink{% endblock %}
+
+{% block body %}
+
+<div class="container mt-5 mb-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+
+                    <h1 class="text-center mb-4">
+                        Créer un compte CampusLink
+                    </h1>
+
+                    {% for flash_error in app.flashes('verify_email_error') %}
+                        <div class="alert alert-danger" role="alert">
+                            {{ flash_error }}
+                        </div>
+                    {% endfor %}
+
+                    {% for message in app.flashes('success') %}
+                        <div class="alert alert-success" role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+
+                    {{ form_errors(registrationForm) }}
+
+                    {{ form_start(registrationForm) }}
+
+                        <div class="mb-3">
+                            {{ form_row(registrationForm.nom, {
+                                attr: {
+                                    class: 'form-control',
+                                    placeholder: 'Entrez votre nom'
+                                }
+                            }) }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_row(registrationForm.prenom, {
+                                attr: {
+                                    class: 'form-control',
+                                    placeholder: 'Entrez votre prénom'
+                                }
+                            }) }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_row(registrationForm.email, {
+                                attr: {
+                                    class: 'form-control',
+                                    placeholder: 'exemple@email.com'
+                                }
+                            }) }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_row(registrationForm.plainPassword, {
+                                label: 'Mot de passe',
+                                attr: {
+                                    class: 'form-control',
+                                    placeholder: 'Entrez votre mot de passe'
+                                }
+                            }) }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_row(registrationForm.agreeTerms) }}
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                S'inscrire
+                            </button>
+                        </div>
+
+                    {{ form_end(registrationForm) }}
+
+                    <hr class="my-4">
+
+                    <p class="text-center mb-0">
+                        Vous avez déjà un compte ?
+                        <a href="{{ path('app_login') }}">
+                            Se connecter
+                        </a>
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

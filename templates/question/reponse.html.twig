@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter une réponse{% endblock %}
+
+{% block body %}
+
+<div class="container mt-5">
+
+    <h1>Ajouter une réponse</h1>
+
+    <div class="card mb-4">
+        <div class="card-body">
+
+            <h3>{{ question.titre }}</h3>
+
+            <p>
+                {{ question.contenu }}
+            </p>
+
+        </div>
+    </div>
+
+    {{ form_start(form) }}
+
+        {{ form_row(form.contenu) }}
+
+        <button class="btn btn-primary mt-3">
+            Publier la réponse
+        </button>
+
+        <a
+            href="{{ path('app_question_show', {'id': question.id}) }}"
+            class="btn btn-secondary mt-3"
+        >
+            Annuler
+        </a>
+
+    {{ form_end(form) }}
+
+</div>
+
+{% endblock %}

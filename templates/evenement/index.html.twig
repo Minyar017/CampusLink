@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+{% block title %}Événements - CampusLink{% endblock %}
+{% block body %}
+<div class="container py-4">
+<div class="d-flex justify-content-between align-items-center mb-4"><h1>Événements</h1>{% if app.user %}<a class="btn btn-primary" href="{{ path('app_evenement_new') }}">+ Ajouter un événement</a>{% endif %}</div>
+{% for evenement in evenements %}
+<div class="card mb-3 shadow-sm"><div class="card-body">
+<h4><a href="{{ path('app_evenement_show', {'id': evenement.id}) }}" class="text-decoration-none">{{ evenement.titre }}</a></h4>
+<p>{{ evenement.description }}</p><p><strong>Lieu:</strong> {{ evenement.lieu }} · <strong>Date:</strong> {{ evenement.dateEvenement|date('d/m/Y H:i') }}</p>
+<small class="text-muted">{% if evenement.user %}Par <a href="{{ path('app_profile_show', {'id': evenement.user.id}) }}">{{ evenement.user.prenom }} {{ evenement.user.nom }}</a>{% else %}Auteur non disponible{% endif %} · {{ evenement.datePublication|date('d/m/Y H:i') }}</small>
+{% if app.user and evenement.user and app.user.id == evenement.user.id %}<div class="mt-2"><a class="btn btn-sm btn-warning" href="{{ path('app_evenement_edit', {'id': evenement.id}) }}">Modifier</a></div>{% endif %}
+</div></div>
+{% else %}<div class="alert alert-info">Aucun événement.</div>{% endfor %}
+</div>
+{% endblock %}
